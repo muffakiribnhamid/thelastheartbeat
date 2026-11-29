@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101312" />
+    <title>The Last Heartbeat</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111412'/%3E%3Cpath d='M13 3h6v10h10v6H19v10h-6V19H3v-6h10z' fill='%23e04436'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-brand" viewBox="0 0 36 36">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 1h12v10H12zM1 12h10v12H1zm24 0h10v12H25zM12 25h12v10H12zM12 12h12v12H12z"
+          />
+          <path
+            d="M2 18h10l3-4 3 10 3-11 2 5h11"
+            fill="none"
+            stroke="#171b18"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="i-audio" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM15 8q5 4 0 8m3-11q8 7 0 14" />
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <path d="M3 7h8m4 0h6M3 17h3m4 0h11" />
+          <circle cx="13" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M12 6C9 4 5 4 2.5 5v14c3-1 6.5-1 9.5 1 3-2 6.5-2 9.5-1V5c-2.5-1-6.5-1-9.5 1v14z"
+          />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 20 20">
+          <path d="m6 3 10 7-10 7z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14m0-14L5 19" />
+        </symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24">
+          <rect x="2" y="6" width="13" height="12" rx="1" />
+          <path d="m15 10 6-3v10l-6-3z" />
+        </symbol>
+        <symbol id="i-headset" viewBox="0 0 24 24">
+          <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+          <rect x="3" y="12" width="4" height="8" rx="1" />
+          <rect x="17" y="12" width="4" height="8" rx="1" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas
+      id="view"
+      aria-label="First-person view of the underground research facility"
+    ></canvas>
+    <div class="shade"></div>
+    <div id="interface">
+      <header>
+        <div class="brand">
+          <svg class="brand-mark"><use href="#i-brand" /></svg>
+          <div><b>HEARTBEAT</b><span>RESEARCH DIVISION</span></div>
+        </div>
+        <div class="tools">
+          <button id="audio" aria-pressed="true" aria-label="Mute audio">
+            <svg><use href="#i-audio" /></svg><span>AUDIO ON</span></button
+          ><button id="settings" aria-label="Settings" title="Settings">
+            <svg><use href="#i-sliders" /></svg>
+          </button>
+        </div>
+      </header>
+      <main id="menu">
+        <div class="eyebrow"><i></i> PSYCHOLOGICAL SURVIVAL HORROR</div>
+        <h1><span>THE LAST</span><span>HEARTBEAT</span></h1>
+        <div class="title-trace" aria-hidden="true">
+          <svg viewBox="0 0 110 22">
+            <path d="M0 12h25l4-3 3 3h6l3-6 4 15 3-20 4 14 4-5 4 2h50" /></svg
+          ><i></i>
+        </div>
+        <p class="premise">
+          Deep underground, your heart refuses to stop.<br />Every time it
+          restarts, you lose a part of yourself.
+        </p>
+        <div class="actions">
+          <button class="primary" id="enter">
+            <svg><use href="#i-play" /></svg>Enter facility</button
+          ><button class="secondary" id="manual">
+            <svg><use href="#i-book" /></svg>Field manual
+          </button>
+        </div>
+        <div class="headphones">
+          <svg><use href="#i-headset" /></svg> Headphones recommended
+        </div>
+      </main>
+      <div class="feed">
+        <span class="feed-corner"></span
+        ><span class="feed-rec"><i></i> REC</span>
+        <div class="feed-label">
+          <svg><use href="#i-camera" /></svg>CAM_04 <em>/</em> SURGICAL WARD
+        </div>
+      </div>
+      <footer>
+        <div class="telemetry">
+          <div class="strip-label"><i></i> SUBJECT VITALS</div>
+          <svg class="ecg" viewBox="0 0 100 27" aria-hidden="true">
+            <path
+              d="M0 15h16l4-3 4 3h8l3-7 4 16 4-23 4 19 4-7 5 2h10l5-3 4 3h25"
+            /></svg
+          ><strong id="bpm">72</strong><small>BPM</small>
+        </div>
+        <div class="sector">
+          <svg><use href="#i-pin" /></svg>SECTOR 04 <em>/</em> SUBLEVEL B
+        </div>
+      </footer>
+    </div>
+    <div id="locker-view" hidden></div>
+    <section id="hud" hidden>
+      <div class="objective">
+        <small id="floor-name">LEVEL 1 · SURGICAL WARD</small><span id="objective"></span>
+      </div>
+      <button id="pause" title="Pause" aria-label="Pause">Ⅱ</button>
+      <aside id="maintenance-map" aria-label="Maintenance route map" hidden>
+        <div class="map-heading"><b>B4 / ROUTE</b><span>↑ N</span></div>
+        <canvas aria-label="North-up floor plan. The mint arrow is you. Follow the gold line to the diamond."></canvas>
+        <div class="map-key"><span>▲ You</span><span>◇ Goal</span></div>
+        <small>Follow the gold route</small>
+      </aside>
+      <div id="maintenance-marker" aria-hidden="true" hidden></div>
+      <div class="crosshair"></div>
+      <div id="prompt" hidden><kbd>E</kbd><span></span></div>
+      <p id="notice" role="status"></p>
+      <div class="readouts">
+        <span id="condition" title="Resurrections">REV 00</span
+        ><span>♥ <b id="play-bpm">72</b> BPM</span><span id="stance">WALK</span
+        ><span id="light">LIGHT OFF</span>
+      </div>
+      <div id="stamina" hidden aria-label="Sprint stamina"><i></i></div>
+      <div id="touch">
+        <div class="pad">
+          <button data-key="KeyW" aria-label="Move forward">↑</button
+          ><button data-key="KeyA" aria-label="Strafe left">←</button
+          ><button data-key="KeyS" aria-label="Move back">↓</button
+          ><button data-key="KeyD" aria-label="Strafe right">→</button>
+        </div>
+        <div class="touch-actions">
+          <button id="use-touch">Use</button
+          ><button id="lamp-touch">Light</button
+          ><button data-key="ShiftLeft">Run</button
+          ><button data-key="KeyC">Crouch</button>
+        </div>
+      </div>
+    </section>
+    <section id="level-transfer" role="status" hidden><small>LEVEL 4 COMPLETED</small><strong>BACKUP POWER RESTORED</strong><span>NEXT: THE FINAL PULSE</span></section>
+    <div id="last-frame" role="status" hidden></div>
+    <div id="resuscitation" hidden>
+      <div class="bed-monitor">
+        <span id="resus-cycle"></span
+        ><svg id="resus-trace" viewBox="0 0 240 60" aria-hidden="true">
+          <path d="M0 34h54l5-4 5 4h13l5-16 5 36 6-50 6 39 6-12 6 3h129" />
+        </svg>
+        <strong><b id="resus-rate">00</b> BPM</strong
+        ><span id="resus-report" role="status"></span>
+      </div>
+    </div>
+    <dialog id="panel">
+      <div class="panel-top">
+        <div class="eyebrow"><i></i> PROJECT HEARTBEAT</div>
+        <button id="close" aria-label="Close">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="panel-body"></div>
+    </dialog>
+    <div id="failure" hidden role="alert">
+      The facility camera could not start. Enable WebGL 2 in your browser and
+      reload.
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
