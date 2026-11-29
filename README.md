@@ -4,7 +4,7 @@ A first-person browser survival horror game about a research subject who returns
 
 ## Run and build
 
-Use Node.js 20.19+ or 22.12+.
+You can Use Node.js 20.19+ or 22.12+.
 
 ```sh
 npm ci
